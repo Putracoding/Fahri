@@ -1,0 +1,54 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+
+  --color-brand-primary: #ffffff;
+  --color-brand-secondary: #e5e5e5;
+  --color-surface-950: #0a0a0a; 
+  --color-surface-900: #121212;
+  --color-surface-800: #1a1a1a;
+  
+  --shadow-elegant: 0 4px 30px rgba(0, 0, 0, 0.1);
+}
+
+@layer base {
+  body {
+    @apply bg-surface-950 text-gray-400 font-sans antialiased selection:bg-white selection:text-black;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-white;
+  }
+}
+
+.glass-morphism {
+  @apply bg-[#121212]/80 backdrop-blur-xl border border-white/5;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-linear-to-r from-white via-gray-400 to-gray-600;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-surface-950;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-surface-800 rounded-full hover:bg-zinc-800 transition-colors;
+}
+
+.elegant-border {
+  @apply border border-zinc-900;
+}
+
+.elegant-card {
+  @apply bg-[#121212] border border-zinc-900 transition-all duration-500 hover:border-zinc-700;
+}
